@@ -1,7 +1,6 @@
 import os
 from pathlib import Path
 
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'django-insecure-7j0im5m7w%#67+zbr*3h2c$k1t26vlayv81h^x@pnr=v1g^*75'
@@ -9,7 +8,6 @@ SECRET_KEY = 'django-insecure-7j0im5m7w%#67+zbr*3h2c$k1t26vlayv81h^x@pnr=v1g^*75
 DEBUG = True
 
 ALLOWED_HOSTS = ['*']
-
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -22,7 +20,6 @@ INSTALLED_APPS = [
     'blog.apps.BlogConfig',
     'pages.apps.PagesConfig',
     'core.apps.CoreConfig',
-
 ]
 
 MIDDLEWARE = [
@@ -36,10 +33,6 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'blogicum.urls'
-
-TEMPLATES_DIRS = os.path.join(BASE_DIR, 'templates')
-
-TEMPLATES_DIR = BASE_DIR / 'templates'
 
 TEMPLATES_DIR = BASE_DIR / 'templates'
 
@@ -59,9 +52,7 @@ TEMPLATES = [
     },
 ]
 
-
 WSGI_APPLICATION = 'blogicum.wsgi.application'
-
 
 DATABASES = {
     'default': {
@@ -69,7 +60,6 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -86,13 +76,8 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-# Надо исправить:
-# По ТЗ админка на русском обязательна, так что нужно тут установить ru-RU.
 LANGUAGE_CODE = 'ru-RU'
 
-# Можно лучше:
-# Так же предлагаем найти тут свой город или Москву -
-# https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 TIME_ZONE = 'Asia/Irkutsk'
 
 USE_I18N = True
