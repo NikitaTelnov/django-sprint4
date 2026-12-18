@@ -6,6 +6,7 @@ from django.core.paginator import Paginator
 from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.timezone import now
+from django.views.decorators.http import require_POST
 
 from .forms import CommentForm, PostForm, UserEditForm
 from .models import Category, Comment, Post
@@ -151,10 +152,19 @@ def delete_post(request, post_id):
 
 
 @login_required
+@require_POST
 def add_comment(request, post_id):
     """Добавление комментария к публикации."""
-    post = get_object_or_404(Post, id=post_id)
-    form = CommentForm(request.POST or None)
+    post = get_object_or_404(
+        get_posts_queryset(filter_published=False, annotate_comments=False),
+        id=post_id,
+    )
+    if post.author != request.user:
+        post = get_object_or_404(
+            get_posts_queryset(filter_published=True, annotate_comments=False),
+            id=post_id,
+        )
+    form = CommentForm(request.POST)
     if form.is_valid():
         comment = form.save(commit=False)
         comment.author = request.user
